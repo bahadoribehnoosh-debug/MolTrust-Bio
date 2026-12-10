@@ -11,39 +11,73 @@ MolTrust integrates AI-driven small-molecule generation with chemical screening,
 ## Workflow
 
 ```mermaid
-flowchart TD
-    A["01 · Initialise and prepare AI model<br/>Run ID · seed · revision · numerical preflight"] --> B["02 · Generate one molecule<br/>LlaMole · SMILES and generation checks"]
-    B --> C["03 · Chemical triage and 3D preparation<br/>RDKit · ETKDG retry · MMFF/UFF · OpenBabel"]
-    C --> D["04 · Structural screening<br/>Substructure and pharmacophore diagnostics"]
-    D --> E["05 · ADMET prediction<br/>ADMET-AI · flags and missing endpoints"]
-    C --> F["Early diagnostic feedback<br/>RDKit · Prefilter · ADMET"]
-    D --> F
-    E --> F
-    E --> G{"Early-stage verification passed?"}
-    F -->|Diagnostic evidence| G
-    G -->|Pass| H["06 · Prepare reference system<br/>1HSG · indinavir · reference-derived grid"]
-    H --> I["07 · Redock positive control<br/>AutoDock Vina"]
-    I --> J{"Reference score in range?<br/>-13 to -8 kcal/mol"}
-    J -->|Pass| K["08 · Reference RMSD diagnostic<br/>Not a hard gate · seal control evidence"]
-    K --> L["09 · Candidate docking<br/>Verify control evidence · same grid"]
-    L --> M["10 · Structural assessment<br/>Contacts · clash checks · ASP25 geometry"]
-    M --> N["11 · Exploratory variant comparison<br/>PDBFixer/OpenMM · WT/mutant x two ligands"]
-    N --> O["12 · Final verification and report<br/>Identity · manifests · checkpoint ZIP"]
-    G -->|Fail| X["Stop and review<br/>Preserve available evidence"]
-    C -->|Triage or preparation failure| X
+flowchart TB
+    subgraph S1["01 · MOLECULAR GENERATION"]
+        A["<b>Initialise & prepare model</b><br/>Run ID · seed · numerical checks"] --> B["<b>Generate one candidate</b><br/>LlaMole · SMILES checks"]
+    end
+
+    subgraph S2["02 · CHEMICAL & DIAGNOSTIC SCREENING"]
+        C["<b>Chemical triage & 3D preparation</b><br/>RDKit · ETKDG · MMFF/UFF · Open Babel"] --> D["<b>Structural prefilter</b><br/>Substructure alerts"]
+        D --> E["<b>ADMET prediction</b><br/>ADMET-AI"]
+
+        C --> F["<b>Early diagnostic feedback</b><br/>Status · alerts · next actions"]
+        D --> F
+        E --> F
+
+        E --> G{"Early-stage verification<br/>passed?"}
+        F -->|Evidence| G
+    end
+
+    subgraph S3["03 · REFERENCE-CONTROLLED DOCKING"]
+        H["<b>Prepare reference system</b><br/>1HSG · Indinavir"] --> I["<b>Positive-control redocking</b><br/>AutoDock Vina"]
+
+        I --> J{"Reference score in range?<br/>−13 to −8 kcal/mol"}
+
+        J -->|Pass| K["<b>Reference RMSD</b><br/>Diagnostic · seal control evidence"]
+
+        K --> L["<b>Candidate docking</b><br/>Verify control · same grid"]
+    end
+
+    subgraph S4["04 · STRUCTURAL ASSESSMENT & EVIDENCE"]
+        M["<b>Structural assessment</b><br/>Contacts · Geometry · ASP25"] --> N["<b>Exploratory variant comparison</b><br/>PDBFixer · OpenMM · WT vs mutant"]
+
+        N --> O["<b>Final verification & report</b><br/>Manifests · SHA-256 · Checkpoint"]
+    end
+
+    B --> C
+    G -->|Pass| H
+    L --> M
+
+    C -->|Failure| X["Stop & investigate"]
+    G -->|Fail| X
     J -->|Fail| X
-    O -.-> P["Planned closed-loop optimisation<br/>Multiple candidates · feedback-guided regeneration"]
+
+    O -.-> P["<b>Future closed-loop optimisation</b><br/>Multiple candidates · Regeneration"]
     P -.-> B
-    classDef main fill:#e7f0f5,stroke:#466b82,color:#17354a;
-    classDef feedback fill:#e9f5f1,stroke:#69a99f,color:#13665f;
-    classDef gate fill:#eef2fb,stroke:#9ba9d0,color:#293b6c;
-    classDef stop fill:#fff0ee,stroke:#d6a39c,color:#933e37;
-    classDef future fill:#fff7e5,stroke:#be914c,color:#885d1d,stroke-dasharray:5 4;
-    class A,B,C,D,E,H,I,K,L,M,N,O main;
-    class F feedback;
+
+    classDef step fill:#F8FAFC,stroke:#7894AD,color:#17354A,stroke-width:1.4px;
+    classDef gate fill:#EDE9FE,stroke:#7862B1,color:#352760,stroke-width:2px;
+    classDef feedback fill:#DFF3ED,stroke:#278176,color:#174F46,stroke-width:2px;
+    classDef stop fill:#FCE8E6,stroke:#B65C55,color:#762D28;
+    classDef future fill:#FFF4DD,stroke:#A47B3E,color:#654715,stroke-dasharray:5 4;
+    classDef report fill:#17354A,stroke:#17354A,color:#FFFFFF;
+
+    class A,B,C,D,E,H,I,K,L,M,N step;
     class G,J gate;
+    class F feedback;
     class X stop;
     class P future;
+    class O report;
+
+    style S1 fill:#EDF4FA,stroke:#B4C7D9,color:#17354A
+    style S2 fill:#F1F8F6,stroke:#A8CEC3,color:#174F46
+    style S3 fill:#F3F0FA,stroke:#C4B9E3,color:#352760
+    style S4 fill:#EDF4FA,stroke:#B4C7D9,color:#17354A
+```
+
+**Workflow legend:** Solid arrows represent the implemented workflow. Purple diamonds indicate control gates, green represents implemented diagnostic feedback, red indicates failure handling, and dashed gold paths represent planned closed-loop optimisation.
+
+Structural and ADMET alerts are diagnostic rather than automatic rejection criteria. Reference RMSD is a diagnostic measure, not a hard acceptance gate. Automated feedback-guided molecular regeneration remains a planned extension.
 ```
 
 Solid arrows show the implemented workflow and labelled diagnostic-evidence transfers; dashed arrows show the planned regeneration loop. The diagram groups technical steps for readability; individual exceptions are not all drawn. Feedback is recorded during each of the RDKit, prefilter and ADMET stages and checked before docking. Technical failures can stop earlier than shown; structural alerts and ADMET flags are diagnostic, not rejection criteria. If all configured ADMET endpoints are unassessed, the workflow stops.
