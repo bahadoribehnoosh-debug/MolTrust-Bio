@@ -110,4 +110,4 @@ MolTrust integrates established third-party methods: [LlaMole](https://github.co
 ## Acknowledgements
 I gratefully acknowledge Dr Koorosh Aslansefat, Assistant Professor of Computer Science at the University of Hull, for his valuable technical guidance and constructive discussions during the development of MolTrust-Bio.
 
-Independent research software project. Research prototype under active development.
+**Independent research software project. Research prototype under active development.
