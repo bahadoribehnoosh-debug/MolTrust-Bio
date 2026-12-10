@@ -107,4 +107,7 @@ These research activities provide scientific context; they do not constitute val
 
 MolTrust integrates established third-party methods: [LlaMole](https://github.com/liugangcode/Llamole), [RDKit](https://www.rdkit.org/), [ADMET-AI](https://github.com/swansonk14/admet_ai), [Open Babel](https://openbabel.org/), [AutoDock Vina](https://github.com/ccsb-scripps/AutoDock-Vina), [PDBFixer](https://github.com/openmm/pdbfixer) and [OpenMM](https://openmm.org/). The underlying algorithms remain attributable to their respective authors. Structural reference: [PDB 1HSG](https://www.rcsb.org/structure/1HSG).
 
+## Acknowledgements
+I gratefully acknowledge Dr Koorosh Aslansefat, Assistant Professor of Computer Science at the University of Hull, for his valuable technical guidance and constructive discussions during the development of MolTrust-Bio.
+
 Independent research software project. Research prototype under active development.
