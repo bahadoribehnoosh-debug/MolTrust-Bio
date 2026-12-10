@@ -1,0 +1,94 @@
+{
+  "run_id": "afecfbc0820f40e3a0f8ed53ad591ce3",
+  "round_dir": "round_01",
+  "stage": "admet",
+  "generated_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "status": "flagged",
+  "started_at": "2026-12-08T22:33:39.188961+00:00",
+  "parent_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "endpoints": [
+    {
+      "endpoint": "hERG",
+      "label": "cardiac (hERG) blockade",
+      "predicted_value": 0.603836715221405,
+      "configured_threshold": 0.5,
+      "worse_is": "high",
+      "status": "flagged"
+    },
+    {
+      "endpoint": "AMES",
+      "label": "mutagenicity",
+      "predicted_value": 0.879639744758606,
+      "configured_threshold": 0.5,
+      "worse_is": "high",
+      "status": "flagged"
+    },
+    {
+      "endpoint": "DILI",
+      "label": "drug-induced liver injury",
+      "predicted_value": 0.72845458984375,
+      "configured_threshold": 0.5,
+      "worse_is": "high",
+      "status": "flagged"
+    },
+    {
+      "endpoint": "HIA_Hou",
+      "label": "intestinal absorption",
+      "predicted_value": 0.9907018542289734,
+      "configured_threshold": 0.5,
+      "worse_is": "low",
+      "status": "pass"
+    },
+    {
+      "endpoint": "Caco2_Wang",
+      "label": "cell permeability",
+      "predicted_value": -4.489973545074463,
+      "configured_threshold": -6.0,
+      "worse_is": "low",
+      "status": "pass"
+    },
+    {
+      "endpoint": "Solubility_AqSolDB",
+      "label": "aqueous solubility",
+      "predicted_value": -3.416154146194458,
+      "configured_threshold": -6.0,
+      "worse_is": "low",
+      "status": "pass"
+    },
+    {
+      "endpoint": "CYP3A4_Veith",
+      "label": "CYP3A4 inhibition",
+      "predicted_value": 0.32887351512908936,
+      "configured_threshold": 0.5,
+      "worse_is": "high",
+      "status": "pass"
+    },
+    {
+      "endpoint": "CYP3A4_Substrate_CarbonMangels",
+      "label": "CYP3A4 substrate",
+      "predicted_value": 0.7526858448982239,
+      "configured_threshold": 0.5,
+      "worse_is": "high",
+      "status": "flagged"
+    },
+    {
+      "endpoint": "logP",
+      "label": "lipophilicity (Lipinski)",
+      "predicted_value": 3.0691000000000015,
+      "configured_threshold": 5.0,
+      "worse_is": "high",
+      "status": "pass"
+    },
+    {
+      "endpoint": "molecular_weight",
+      "label": "molecular weight (Lipinski)",
+      "predicted_value": 333.3640000000001,
+      "configured_threshold": 500.0,
+      "worse_is": "high",
+      "status": "pass"
+    }
+  ],
+  "hard_gate": false,
+  "next_action": "Review predicted liabilities and missing endpoints; no automatic regeneration or claim of safety",
+  "finished_at": "2026-12-08T22:33:43.873639+00:00"
+}

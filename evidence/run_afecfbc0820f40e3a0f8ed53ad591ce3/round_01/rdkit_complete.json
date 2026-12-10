@@ -1,0 +1,11 @@
+{
+  "generated_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "run_id": "afecfbc0820f40e3a0f8ed53ad591ce3",
+  "round_dir": "round_01",
+  "files": {
+    "triage_manifest.json": "59b33ebe62910a0925abd468a3192bad71020c8be4e0c4b9ef58bd95f12595ff",
+    "results/triage.csv": "988f2e8b73e169400e662138bd04233c28947dc857a3a0467fd1ebf9c26708ef",
+    "results/feedback_rdkit.json": "36539a8962a3ae5af72840f6ea3be41608cf4636915ffcccf85e3201549f1ecb",
+    "llamole_outputs.json": "42aa36210ab68580cc0dc47985318e2733fa08e2e244547f07b6d0af91aa4f70"
+  }
+}

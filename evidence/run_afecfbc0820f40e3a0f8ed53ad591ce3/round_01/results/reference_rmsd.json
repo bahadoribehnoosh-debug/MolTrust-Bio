@@ -1,0 +1,10 @@
+{
+  "rmsd_angstrom": 0.44413666565346516,
+  "threshold_angstrom": 2.0,
+  "matched_heavy_atoms": 45,
+  "method": "prepared-PDBQT serials, matched to crystal by element and coordinates",
+  "symmetry_corrected": false,
+  "hard_gate": false,
+  "within_threshold": true,
+  "status": "within_threshold"
+}

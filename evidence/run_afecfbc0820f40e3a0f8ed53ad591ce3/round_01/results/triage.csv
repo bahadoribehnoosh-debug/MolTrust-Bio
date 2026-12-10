@@ -1,0 +1,2 @@
+smiles,stage,reason,parent_smiles,n_frags,mw,logp,rotb,heavy,bad_elements,pdbqt
+CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1,ok,,CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1,1,333.36,3.07,8,24,,/kaggle/working/hiv_runs/afecfbc0820f40e3a0f8ed53ad591ce3/round_01/triage/lig000.pdbqt

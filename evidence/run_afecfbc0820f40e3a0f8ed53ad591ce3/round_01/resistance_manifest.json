@@ -1,0 +1,19 @@
+{
+  "parent_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "run_id": "afecfbc0820f40e3a0f8ed53ad591ce3",
+  "round_dir": "round_01",
+  "files": {
+    "docking_manifest.json": "adcceda99b842a71a2fa06813c813f8ed4e3f40addea378bdb52f47f9189bb01",
+    "hivpr_M46I_I84V_L90M.pdb": "dc3c6e508a57628ebadc6c856fef0b7666a9ea74c103b96f7e3a459430a64049",
+    "receptor_mutant.pdbqt": "3ff893685e3de3b980ece2391b8c8779e7780103634531fea5f9142c77b6a2b6",
+    "resistance_indinavir_wild_type_docked.pdbqt": "d1a32500cf224857a4c2180167c8fba4fcc6a5e3322351d04324f2f006d8cd45",
+    "resistance_indinavir_wild_type_docked.config.txt": "248e6b880a2882b5a11846823f988d1c56a59f868ddd86918fb0d643f2f86e99",
+    "resistance_indinavir_mutant_docked.pdbqt": "da4b822001ca1cd670ac1b491e7e5af8025cd807f30676eed8c29798b427393f",
+    "resistance_indinavir_mutant_docked.config.txt": "20b6eacddafa6c261f8d7a6e6f2ca78de88fe2a4dea9ab0bd68f9bb387dc8033",
+    "resistance_candidate_wild_type_docked.pdbqt": "ad9554039778ac91302a5dfc8474b60f143aa11ff94982dc0fd485411d6e7d68",
+    "resistance_candidate_wild_type_docked.config.txt": "93790f898e78fdcedba67a02656bfb9ee42a8a7548794c893c484fa3525d27a8",
+    "resistance_candidate_mutant_docked.pdbqt": "088c12ebc3673d6bb2956ad83a29553037f3b46c8deef95c909d7e00d11aa283",
+    "resistance_candidate_mutant_docked.config.txt": "d298dff36d8dfde6a9a41c928c8948ca8e77766d91c5e9e356fae6c8c05bb31f",
+    "results/resistance_comparison.csv": "e8723af61048b4beec45ed0902c6e3283a6b22ee338112024ac941c4182ff6be"
+  }
+}

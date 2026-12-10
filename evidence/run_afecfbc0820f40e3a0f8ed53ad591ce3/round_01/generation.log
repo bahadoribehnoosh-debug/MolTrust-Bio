@@ -1,0 +1,148 @@
+torch: 2.11.0+cu130 | visible GPUs: 1
+GPU: Tesla T4 cap (7, 5) | 14.6 GiB
+transformers: 4.47.1
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796768840.429601    1793 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+mode: bf16 compute + 4-bit NF4 weights
+12/08/2026 22:27:23 - WARNING - src.hparams.parser - Evaluating model in 4/8-bit mode may cause lower scores.
+12/08/2026 22:27:23 - INFO - src.hparams.parser - Process rank: 0, device: cuda:0, n_gpu: 1, distributed training: False, compute dtype: None
+[INFO|tokenization_utils_base.py:2030] 2026-12-08 22:27:23,620 >> loading file vocab.json from cache at /root/.cache/huggingface/hub/models--Qwen--Qwen2-7B-Instruct/snapshots/f2826a00ceef68f0f2b946d945ecc0477ce4450c/vocab.json
+[INFO|tokenization_utils_base.py:2030] 2026-12-08 22:27:23,620 >> loading file merges.txt from cache at /root/.cache/huggingface/hub/models--Qwen--Qwen2-7B-Instruct/snapshots/f2826a00ceef68f0f2b946d945ecc0477ce4450c/merges.txt
+[INFO|tokenization_utils_base.py:2030] 2026-12-08 22:27:23,620 >> loading file tokenizer.json from cache at /root/.cache/huggingface/hub/models--Qwen--Qwen2-7B-Instruct/snapshots/f2826a00ceef68f0f2b946d945ecc0477ce4450c/tokenizer.json
+[INFO|tokenization_utils_base.py:2030] 2026-12-08 22:27:23,620 >> loading file added_tokens.json from cache at None
+[INFO|tokenization_utils_base.py:2030] 2026-12-08 22:27:23,620 >> loading file special_tokens_map.json from cache at None
+[INFO|tokenization_utils_base.py:2030] 2026-12-08 22:27:23,621 >> loading file tokenizer_config.json from cache at /root/.cache/huggingface/hub/models--Qwen--Qwen2-7B-Instruct/snapshots/f2826a00ceef68f0f2b946d945ecc0477ce4450c/tokenizer_config.json
+[INFO|tokenization_utils_base.py:2030] 2026-12-08 22:27:23,621 >> loading file chat_template.jinja from cache at None
+[INFO|tokenization_utils_base.py:2300] 2026-12-08 22:27:24,005 >> Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+12/08/2026 22:27:24 - INFO - src.model.loader - Add <design_start>,<design_end>,<design_body>,<molecule>,<retro_start>,<retro_end>,<retro_body>,<rollback_start>,<rollback_end> to special tokens.
+12/08/2026 22:27:24 - WARNING - src.model.loader - New tokens have been added, changed `resize_vocab` to True.
+12/08/2026 22:27:24 - INFO - src.model.loader - Dictionary of added tokens and their IDs: {'<design_start>': [151646], '<design_end>': [151647], '<design_body>': [151648], '<molecule>': [151649], '<retro_start>': [151650], '<retro_end>': [151651], '<retro_body>': [151652], '<rollback_start>': [151653], '<rollback_end>': [151654]}
+Downloading adapter Qwen2-7B-Instruct-Adapter from HuggingFace repo: liuganghuggingface/Llamole-Qwen2-7B-Instruct-Adapter
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py:986: UserWarning: `local_dir_use_symlinks` parameter is deprecated and will be ignored. The process to download files to a local folder has been updated and do not rely on symlinks anymore. You only need to pass a destination folder as`local_dir`.
+For more details, check out https://huggingface.co/docs/huggingface_hub/main/en/guides/download#download-files-to-local-folder.
+  warnings.warn(
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:   9%|▉         | 1/11 [00:00<00:01,  6.46it/s]Fetching 11 files:  27%|██▋       | 3/11 [00:11<00:34,  4.36s/it]Fetching 11 files: 100%|██████████| 11/11 [00:11<00:00,  1.07s/it]
+Successfully downloaded all adapter files to saves/Qwen2-7B-Instruct-Adapter
+[INFO|configuration_utils.py:695] 2026-12-08 22:27:35,887 >> loading configuration file config.json from cache at /root/.cache/huggingface/hub/models--Qwen--Qwen2-7B-Instruct/snapshots/f2826a00ceef68f0f2b946d945ecc0477ce4450c/config.json
+[INFO|configuration_utils.py:762] 2026-12-08 22:27:35,889 >> Model config Qwen2Config {
+  "_name_or_path": "Qwen/Qwen2-7B-Instruct",
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.47.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+12/08/2026 22:27:35 - INFO - src.model.model_utils.quantization - Quantizing model to 4 bit with bitsandbytes.
+12/08/2026 22:27:35 - INFO - src.model.patcher - Using KV cache for faster generation.
+[INFO|modeling_utils.py:3953] 2026-12-08 22:27:37,510 >> loading weights file model.safetensors from cache at /root/.cache/huggingface/hub/models--Qwen--Qwen2-7B-Instruct/snapshots/f2826a00ceef68f0f2b946d945ecc0477ce4450c/model.safetensors.index.json
+[INFO|modeling_utils.py:1641] 2026-12-08 22:27:37,511 >> Instantiating Qwen2ForCausalLM model under default dtype torch.bfloat16.
+[INFO|configuration_utils.py:1140] 2026-12-08 22:27:37,512 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645
+}
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:20<01:01, 20.37s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:35<00:35, 17.55s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:51<00:16, 16.49s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:54<00:00, 11.24s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:54<00:00, 13.59s/it]
+[INFO|modeling_utils.py:4849] 2026-12-08 22:28:32,125 >> All model checkpoint weights were used when initializing Qwen2ForCausalLM.
+
+[INFO|modeling_utils.py:4857] 2026-12-08 22:28:32,125 >> All the weights of Qwen2ForCausalLM were initialized from the model checkpoint at Qwen/Qwen2-7B-Instruct.
+If your task is similar to the task the model of the checkpoint was trained on, you can already use Qwen2ForCausalLM for predictions without further training.
+[INFO|configuration_utils.py:1095] 2026-12-08 22:28:32,155 >> loading configuration file generation_config.json from cache at /root/.cache/huggingface/hub/models--Qwen--Qwen2-7B-Instruct/snapshots/f2826a00ceef68f0f2b946d945ecc0477ce4450c/generation_config.json
+[INFO|configuration_utils.py:1140] 2026-12-08 22:28:32,156 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.05,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+12/08/2026 22:28:32 - INFO - src.model.model_utils.attention - Using vanilla attention implementation.
+12/08/2026 22:28:42 - INFO - src.model.adapter - Loaded adapter(s): saves/Qwen2-7B-Instruct-Adapter
+12/08/2026 22:28:42 - INFO - src.model.loader - lm all params: 8,725,796,352
+12/08/2026 22:28:42 - INFO - src.model.loader - Config not found in saves/graph_decoder. Downloading from Hugging Face.
+12/08/2026 22:28:55 - INFO - src.model.loader - Graph DiT trainable params: 0 || all params: 574,031,646 || trainable%: 0.0000
+12/08/2026 22:28:55 - INFO - src.model.loader - Config not found in saves/graph_predictor. Downloading from Hugging Face.
+12/08/2026 22:29:13 - INFO - src.model.loader - Graph Predictor trainable params: 0 || all params: 632,700,097 || trainable%: 0.0000
+12/08/2026 22:29:13 - INFO - src.model.loader - Config not found in saves/graph_encoder. Downloading from Hugging Face.
+12/08/2026 22:29:15 - INFO - src.model.loader - Graph CLIP Encoder trainable params: 0 || all params: 43,858,181 || trainable%: 0.0000
+[INFO|configuration_utils.py:1140] 2026-12-08 22:29:15,287 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645
+}
+
+loaded on cuda:0
+VRAM 9.58 GiB
+offloaded graph_predictor to CPU
+offloaded graph_encoder to CPU
+VRAM after offload: 8.32 GiB | free 5.91 GiB
+lm_to_graph_decoder -> fp32 (+hook)
+graph_decoder -> fp32 (params, buffers and plain attrs)
+graph_decoder.model_dtype -> torch.float32
+  model_dtype        : torch.float32
+  limit_dist.X dtype : torch.float32
+  denoiser param     : torch.float32
+  transition_model.x_marginals: torch.float32
+  transition_model.e_marginals: torch.float32
+  transition_model.xe_conditions: torch.float32
+  transition_model.u_x: torch.float32
+  transition_model.u_e: torch.float32
+  transition_model.u_xe: torch.float32
+  transition_model.u_ex: torch.float32
+  transition_model.u: torch.float32
+VRAM after fp32 promote: 9.39 GiB | free 4.86 GiB
+/usr/local/lib/python3.13/dist-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+LM SANITY: 'The capital of France is Paris. Therefore, the answer to the question is: . This is because, as'
+logits  finite=True  absmax=37.2
+  hidden[ 0] finite=True absmax=0.424
+  hidden[14] finite=True absmax=7.36e+03
+  hidden[28] finite=True absmax=189
+fp16 max representable = 65504
+adapter target_modules : ['q_proj', 'gate_proj', 'k_proj', 'down_proj', 'o_proj', 'v_proj', 'up_proj']
+adapter modules_to_save: ['lm_head', 'embed_tokens']
+adapter r/alpha        : 8 16
+lm_head dtype: torch.bfloat16
+embed dtype  : torch.bfloat16
+vocab size   : torch.Size([152064, 3584])
+
+================================================================================
+[DRUG] 1/1  seed 1234
+[DRUG] Can you design and synthesize a molecule that inhibits Human Immunodeficiency Virus replication, and outline its synthesis?
+targets: {'HIV': 1.0, 'SC': 3.1, 'SA': 2.46}
+SMILES     : CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1
+applied    : {'HIV': 1.0, 'SC': 3.0999999046325684, 'SA': 2.4600000381469727}
+retro steps: 0
+response   : To satisfy the requirements: The molecule is a complex structure with a scaffold containing aromatic rings and aliphatic chains, featuring hydroxyl and amino functional groups. Its synthetic complexity score indicates a moderate level of difficulty in synthesis. Therefore, the designed molecule is: CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1.
+[DRUG] RDKit valid=True CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1
+GENERATOR_OUTPUT_WRITTEN

@@ -1,0 +1,13 @@
+{
+  "candidate_tag": "hivpr_cand000",
+  "parent_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "run_id": "afecfbc0820f40e3a0f8ed53ad591ce3",
+  "round_dir": "round_01",
+  "files": {
+    "docking_manifest.json": "adcceda99b842a71a2fa06813c813f8ed4e3f40addea378bdb52f47f9189bb01",
+    "results/contacts_candidate.csv": "80a01696cb076bc08fe8270c81292d5e16fb7e5ce43766040a02ffb16919729b",
+    "results/contacts_indinavir.csv": "dfc0d6510f94d012e2663c1bbbd78c36431c2118af76cedb0db0cb3c081f79fa",
+    "results/contacts_candidate_geometry.json": "21ef987558bf3eb8a3337d540cfa5c81d71d69cf62e7c7920df26c58cae37ee3",
+    "results/contacts_indinavir_geometry.json": "fb5b46c5297269323ecd56cbaf76f4289e2a0665585b072209ab50c2cfed24e2"
+  }
+}

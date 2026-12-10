@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you refer to this research software, please cite the recorded version."
+title: "MolTrust Pipeline"
+type: software
+authors:
+  - given-names: Behnoosh
+    family-names: Bahadori Jahromi
+version: "Fixed7 Corrected"

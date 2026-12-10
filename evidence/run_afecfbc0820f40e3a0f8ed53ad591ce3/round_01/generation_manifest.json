@@ -1,0 +1,13 @@
+{
+  "seed": 1234,
+  "generated_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "run_id": "afecfbc0820f40e3a0f8ed53ad591ce3",
+  "round_dir": "round_01",
+  "files": {
+    "llamole_outputs.json": "42aa36210ab68580cc0dc47985318e2733fa08e2e244547f07b6d0af91aa4f70",
+    "generation.log": "27e95148dcce5f5167de2d03794870807efda62463ea7dde0c395b21853fac9b",
+    "generation_provenance.json": "5903ff5b73ee8ba63d44601a71c9008efff8771f0a9d064d278249b4d63e5b70",
+    "generation_script.py": "2e5dc21bdb9da4d8f2419e41370fb54f414f805b457d6fee60936206e710ae59",
+    "release_checks.py": "933c0ab8f1e5d282fc3368ea8b8f2d07993315c4b93be0ca07dbd4844d670172"
+  }
+}

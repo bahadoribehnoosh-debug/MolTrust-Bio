@@ -1,0 +1,15 @@
+{
+  "parent_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "run_id": "afecfbc0820f40e3a0f8ed53ad591ce3",
+  "round_dir": "round_01",
+  "files": {
+    "triage_manifest.json": "59b33ebe62910a0925abd468a3192bad71020c8be4e0c4b9ef58bd95f12595ff",
+    "results/triage.csv": "988f2e8b73e169400e662138bd04233c28947dc857a3a0467fd1ebf9c26708ef",
+    "results/prefilter.csv": "cc85e91767d947c165f6de79a75b8553a4462552233aed806a1c45a7d66cfa8a",
+    "results/admet_ai.csv": "f460363e42dcf19d7609da224244866a69a2e41059881d37548b1bb42f755a3e",
+    "results/admet_extended.csv": "deb3fa2538b23a642b2cc1b87ac89ed2d6811bd35c3e2dbccb1848781c9536a3",
+    "results/feedback_rdkit.json": "36539a8962a3ae5af72840f6ea3be41608cf4636915ffcccf85e3201549f1ecb",
+    "results/feedback_prefilter.json": "16d2f178e835f5e8625fe5005b9ca2412e2a9bc97a269ae9dcf1f4bacd61e552",
+    "results/feedback_admet.json": "5cf3c84645e9cd0cc90751927c9baf22e221380104654e97eb9a49dde6da2485"
+  }
+}

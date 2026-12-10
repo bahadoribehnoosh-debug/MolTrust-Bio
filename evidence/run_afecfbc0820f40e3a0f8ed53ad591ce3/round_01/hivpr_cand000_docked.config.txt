@@ -1,0 +1,12 @@
+receptor = /kaggle/working/hiv_runs/afecfbc0820f40e3a0f8ed53ad591ce3/round_01/receptor.pdbqt
+ligand = /kaggle/working/hiv_runs/afecfbc0820f40e3a0f8ed53ad591ce3/round_01/hivpr_cand000.pdbqt
+out = /kaggle/working/hiv_runs/afecfbc0820f40e3a0f8ed53ad591ce3/round_01/hivpr_cand000_docked.pdbqt
+center_x = 13.073
+center_y = 22.467
+center_z = 5.557
+size_x = 30.0
+size_y = 26.214000000000002
+size_z = 24.634999999999998
+exhaustiveness = 32
+seed = 42
+num_modes = 9

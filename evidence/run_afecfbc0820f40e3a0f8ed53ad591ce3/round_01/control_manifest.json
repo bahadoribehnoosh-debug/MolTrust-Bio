@@ -1,0 +1,14 @@
+{
+  "run_id": "afecfbc0820f40e3a0f8ed53ad591ce3",
+  "round_dir": "round_01",
+  "files": {
+    "receptor.pdbqt": "439f9b876ab57eff709f4f4549ff4ad0fd6e23873acd5dcb0c607017acb2b379",
+    "receptor_clean.pdb": "a71e5c9a3f023c6af72a8bfc5ea9f64e9a769f058917750aedfe07e90881bcb8",
+    "mk1_ref.pdb": "2317919784d586e1b6c151742ad687836e40b8ef54555df8220916c2ef2ceb77",
+    "hivpr_ref.pdbqt": "a28223eae5330850c82a1d8ae5241069103223b0057c2988e8661ba9458444d6",
+    "hivpr_ref_docked.pdbqt": "d1a32500cf224857a4c2180167c8fba4fcc6a5e3322351d04324f2f006d8cd45",
+    "hivpr_ref_docked.config.txt": "97088e02af3d94530859c10093f615bc413d4c0055886fb3032b58343215d3be",
+    "results/reference_rmsd.json": "defd281280237aeea8b94b2bd96944c0beb656d7735c2964145b82a5773ccc28",
+    "release_checks.py": "933c0ab8f1e5d282fc3368ea8b8f2d07993315c4b93be0ca07dbd4844d670172"
+  }
+}

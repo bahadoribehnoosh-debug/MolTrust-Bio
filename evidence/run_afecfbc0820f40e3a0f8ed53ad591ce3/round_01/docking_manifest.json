@@ -1,0 +1,28 @@
+{
+  "candidate_tag": "hivpr_cand000",
+  "parent_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "generated_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "run_id": "afecfbc0820f40e3a0f8ed53ad591ce3",
+  "round_dir": "round_01",
+  "files": {
+    "llamole_outputs.json": "42aa36210ab68580cc0dc47985318e2733fa08e2e244547f07b6d0af91aa4f70",
+    "generation_provenance.json": "5903ff5b73ee8ba63d44601a71c9008efff8771f0a9d064d278249b4d63e5b70",
+    "generation.log": "27e95148dcce5f5167de2d03794870807efda62463ea7dde0c395b21853fac9b",
+    "generation_script.py": "2e5dc21bdb9da4d8f2419e41370fb54f414f805b457d6fee60936206e710ae59",
+    "1hsg.pdb": "d430675c358060808ef614002cfdcfcfa824714d89f1240adf5749d2ba60fed2",
+    "receptor_clean.pdb": "a71e5c9a3f023c6af72a8bfc5ea9f64e9a769f058917750aedfe07e90881bcb8",
+    "receptor.pdbqt": "439f9b876ab57eff709f4f4549ff4ad0fd6e23873acd5dcb0c607017acb2b379",
+    "mk1_ref.pdb": "2317919784d586e1b6c151742ad687836e40b8ef54555df8220916c2ef2ceb77",
+    "hivpr_ref.pdbqt": "a28223eae5330850c82a1d8ae5241069103223b0057c2988e8661ba9458444d6",
+    "hivpr_ref_docked.pdbqt": "d1a32500cf224857a4c2180167c8fba4fcc6a5e3322351d04324f2f006d8cd45",
+    "hivpr_cand000.pdbqt": "54e96db70c0c9f9777e558e5b66a795e3fdef7a33e593a66aa880b87aceebaa8",
+    "hivpr_cand000_docked.pdbqt": "ad9554039778ac91302a5dfc8474b60f143aa11ff94982dc0fd485411d6e7d68",
+    "hivpr_cand000_docked.config.txt": "e612e0801c33bccd924b2d08082c05ffebbedce5b975035cba4f95f2ec3eb9af",
+    "hivpr_ref_docked.config.txt": "97088e02af3d94530859c10093f615bc413d4c0055886fb3032b58343215d3be",
+    "results/admet_ai.csv": "f460363e42dcf19d7609da224244866a69a2e41059881d37548b1bb42f755a3e",
+    "results/triage.csv": "988f2e8b73e169400e662138bd04233c28947dc857a3a0467fd1ebf9c26708ef",
+    "results/hivpr_candidates.csv": "acbaa390fff6c988987532aee7ce20814f7e41f88a5c3410fa563a9906b371e2",
+    "results/reference_rmsd.json": "defd281280237aeea8b94b2bd96944c0beb656d7735c2964145b82a5773ccc28",
+    "control_manifest.json": "74d840746788b0c8be3f9d970b4e27658bec1bbbabec471de6a36e1ce8fa6627"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "run_id": "afecfbc0820f40e3a0f8ed53ad591ce3",
+  "round_dir": "round_01",
+  "stage": "prefilter",
+  "generated_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "status": "flagged",
+  "started_at": "2026-12-08T22:32:48.543517+00:00",
+  "parent_smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+  "reason": "substructure: Oxygen-nitrogen_single_bond",
+  "hard_gate": false,
+  "next_action": "Review structural flags; exploratory docking is not a claim of suitability",
+  "finished_at": "2026-12-08T22:32:48.630135+00:00"
+}

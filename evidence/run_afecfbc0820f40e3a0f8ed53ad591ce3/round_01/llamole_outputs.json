@@ -1,0 +1,30 @@
+{
+  "condition": {
+    "HIV": 1.0,
+    "SC": 3.1,
+    "SA": 2.46
+  },
+  "instruction": "Can you design and synthesize a molecule that inhibits Human Immunodeficiency Virus replication, and outline its synthesis?",
+  "seed": 1234,
+  "n_requested": 1,
+  "generated": [
+    {
+      "tag": "DRUG",
+      "seed": 1234,
+      "prompt": "Can you design and synthesize a molecule that inhibits Human Immunodeficiency Virus replication, and outline its synthesis?",
+      "response": "To satisfy the requirements: The molecule is a complex structure with a scaffold containing aromatic rings and aliphatic chains, featuring hydroxyl and amino functional groups. Its synthetic complexity score indicates a moderate level of difficulty in synthesis. Therefore, the designed molecule is: CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1.",
+      "smiles": "CCN(CC)C(=O)Cc1cccc(OCc2ccc([N+](=O)O)o2)c1",
+      "targets": {
+        "HIV": 1.0,
+        "SC": 3.1,
+        "SA": 2.46
+      },
+      "property_applied": {
+        "HIV": 1.0,
+        "SC": 3.0999999046325684,
+        "SA": 2.4600000381469727
+      },
+      "n_retro_steps": 0
+    }
+  ]
+}

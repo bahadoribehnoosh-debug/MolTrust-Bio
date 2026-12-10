@@ -1,0 +1,86 @@
+"""Single-pass audit feedback. No prompt rewriting or automatic regeneration."""
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import json, traceback
+import provenance as P
+
+
+def read_event(stage):
+    e = json.loads((P.work() / 'results' / f'feedback_{stage}.json').read_text())
+    if e['run_id'] != P.session().name or e['round_dir'] != P.work().name or e['stage'] != stage:
+        raise RuntimeError('Feedback identity mismatch')
+    return e
+
+
+@contextmanager
+def stage(name, generated_smiles=None):
+    dst = P.work() / 'results' / f'feedback_{name}.json'
+    if dst.exists() or (P.work() / 'FAILED.json').exists():
+        raise RuntimeError('Stage already attempted or run failed; start a fresh run')
+    event = dict(run_id=P.session().name, round_dir=P.work().name,
+                 stage=name, generated_smiles=generated_smiles, status='running',
+                 started_at=datetime.now(timezone.utc).isoformat())
+    P.write_json(dst, event)
+    try:
+        yield event
+        if event['status'] not in ('passed', 'diagnostic_clear', 'flagged', 'flagged_incomplete', 'not_assessed'):
+            raise RuntimeError('Stage did not report an explicit completed status')
+    except Exception as exc:
+        if event['status'] not in ('rejected', 'not_assessed', 'preparation_failed'):
+            event['status'] = 'calculation_failed'
+        event['error_type'] = type(exc).__name__
+        event['error'] = str(exc)
+        event['traceback'] = traceback.format_exc()
+        event['next_action'] = ('Review the recorded structural or preparation failure before another attempt.'
+                                if event['status'] in ('rejected', 'preparation_failed') else
+                                'Investigate the failed or incomplete computation; do not infer a molecular liability from a software error.')
+        event['finished_at'] = datetime.now(timezone.utc).isoformat()
+        P.write_json(dst, event)
+        P.write_json(P.work() / 'FAILED.json', dict(stage=name, status=event['status'], error=str(exc)))
+        print(f"{name}: {event['status']} — {exc}; recorded in {dst}")
+        raise
+    else:
+        event['finished_at'] = datetime.now(timezone.utc).isoformat()
+        P.write_json(dst, event)
+        print(f"{name}: {event['status']}; recorded in {dst}")
+
+
+def assess_endpoints(row, criteria):
+    """Preserve measured model outputs and configured thresholds separately."""
+    results = []
+    for c in criteria:
+        v = row.get(c.column)
+        value = float(v) if P.finite(v) else None
+        if value is None:
+            status = 'not_assessed'
+        else:
+            bad = value > c.threshold if c.worse_is == 'high' else value < c.threshold
+            status = 'flagged' if bad else 'pass'
+        results.append(dict(endpoint=c.column, label=c.label,
+                            predicted_value=value, configured_threshold=c.threshold,
+                            worse_is=c.worse_is, status=status))
+    return results
+
+
+def admet_status(endpoints):
+    if not endpoints:
+        raise ValueError('No ADMET criteria configured')
+    missing = any(x['status'] == 'not_assessed' for x in endpoints)
+    flagged = any(x['status'] == 'flagged' for x in endpoints)
+    return ('flagged_incomplete' if missing and flagged else 'flagged' if flagged
+            else 'not_assessed' if missing else 'diagnostic_clear')
+
+
+def verify_completed():
+    if (P.work() / 'FAILED.json').exists():
+        raise RuntimeError('Early stage failed; downstream results not valid')
+    m = P.verify('early_feedback_manifest.json')
+    generated = P.one_generated()['smiles']
+    for stage_name in ('rdkit', 'prefilter', 'admet'):
+        e = read_event(stage_name)
+        allowed = {"rdkit": {"passed"}, "prefilter": {"diagnostic_clear", "flagged"}, "admet": {"diagnostic_clear", "flagged", "flagged_incomplete", "not_assessed"}}
+        if e.get("status") not in allowed[stage_name]:
+            raise RuntimeError(f"Early feedback stage {stage_name} not completed")
+        if e['generated_smiles'] != generated or e.get('parent_smiles') != m['parent_smiles']:
+            raise RuntimeError('Early feedback molecule mismatch')
+    return m
