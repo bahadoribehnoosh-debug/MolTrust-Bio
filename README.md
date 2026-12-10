@@ -107,4 +107,4 @@ These research activities provide scientific context; they do not constitute val
 
 MolTrust integrates established third-party methods: [LlaMole](https://github.com/liugangcode/Llamole), [RDKit](https://www.rdkit.org/), [ADMET-AI](https://github.com/swansonk14/admet_ai), [Open Babel](https://openbabel.org/), [AutoDock Vina](https://github.com/ccsb-scripps/AutoDock-Vina), [PDBFixer](https://github.com/openmm/pdbfixer) and [OpenMM](https://openmm.org/). The underlying algorithms remain attributable to their respective authors. Structural reference: [PDB 1HSG](https://www.rcsb.org/structure/1HSG).
 
-*Private review draft. Public release and redistribution are subject to ownership and licence review.*
+Independent research software project. Research prototype under active development.
