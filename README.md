@@ -106,9 +106,13 @@ Reference redocking RMSD: **0.444 Å** (45 matched heavy atoms; fixed-frame, not
 
 ## Run or inspect
 
-- Import the [Kaggle notebook](notebooks/MolTrust_Pipeline_Fixed7_Styled.ipynb), select a T4 ×2 GPU accelerator, enable Internet access, and run all cells in a fresh session. The styled notebook is a clean, output-free copy. The [original Fixed7 corrected source notebook](notebooks/hiv_pipeline_fixed7_corrected.ipynb) is retained for comparison; all 30 code cells match the styled copy. Both notebooks are output-free. The evidence directory contains the archived pilot outputs; the original executed Kaggle notebook with embedded cell outputs is not included.
-- Inspect the [recorded evidence](evidence/) and [extracted source modules](src/moltrust/). The notebook is the execution entry point; the modules are provided for review, not as an independently validated package. A failed run is not automatically retried.
-- From the repository root, verify the archived evidence offline with Python 3.9 or later:
+**Recommended notebook for reviewers:** The [styled notebook](notebooks/MolTrust_Pipeline_Fixed7_Styled.ipynb) is the primary notebook for review and execution. It contains updated scientific documentation and the same 30 computational code cells as the [original Fixed7 corrected notebook](notebooks/hiv_pipeline_fixed7_corrected.ipynb), which is retained as a historical source reference.
+
+Both notebooks are output-free. The archived computational outputs from the successful pilot run are available in the evidence directory.
+
+- **Run:** Import the styled notebook into Kaggle, select a T4 ×2 GPU accelerator, enable Internet access, and run all cells in a fresh session.
+- **Inspect:** Review the [recorded evidence](evidence/) and [extracted source modules](src/moltrust/). The notebook is the execution entry point; the modules are provided for review, not as an independently validated package.
+- **Verify:** From the repository root, verify the archived evidence offline with Python 3.9 or later:
 
 ```bash
 python tools/verify_evidence.py
