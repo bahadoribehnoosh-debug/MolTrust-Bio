@@ -1,4 +1,4 @@
-# MolTrust Pipeline
+# MolTrust-Bio Pipeline
 
 **An auditable AI-driven molecular discovery and structural validation pipeline**
 
