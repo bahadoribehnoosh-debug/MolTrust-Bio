@@ -78,9 +78,6 @@ flowchart TB
 **Workflow legend:** Solid arrows represent the implemented workflow. Purple diamonds indicate control gates, green represents implemented diagnostic feedback, red indicates failure handling, and dashed gold paths represent planned closed-loop optimisation.
 
 Structural and ADMET alerts are diagnostic rather than automatic rejection criteria. Reference RMSD is a diagnostic measure, not a hard acceptance gate. Automated feedback-guided molecular regeneration remains a planned extension.
-```
-
-Solid arrows show the implemented workflow and labelled diagnostic-evidence transfers; dashed arrows show the planned regeneration loop. The diagram groups technical steps for readability; individual exceptions are not all drawn. Feedback is recorded during each of the RDKit, prefilter and ADMET stages and checked before docking. Technical failures can stop earlier than shown; structural alerts and ADMET flags are diagnostic, not rejection criteria. If all configured ADMET endpoints are unassessed, the workflow stops.
 
 **Reference control before candidate docking:** the HIV-1 protease pilot requires the indinavir redocking score to fall within the configured window (−13 to −8 kcal/mol). Only after this check passes does the code record RMSD and seal the control manifest. Candidate docking requires verification of that manifest and the early-feedback evidence. RMSD is diagnostic, not an additional numerical acceptance gate. This target-specific score window is a computational check, not evidence of biological validity.
 
@@ -144,4 +141,4 @@ MolTrust integrates established third-party methods: [LlaMole](https://github.co
 ## Acknowledgements
 I gratefully acknowledge Dr Koorosh Aslansefat, Assistant Professor of Computer Science at the University of Hull, for his valuable technical guidance and constructive discussions during the development of MolTrust-Bio.
 
-**Independent research software project. Research prototype under active development.
+*Independent research software project. Research prototype under active development.*
