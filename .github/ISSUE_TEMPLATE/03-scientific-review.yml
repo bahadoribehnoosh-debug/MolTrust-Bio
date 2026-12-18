@@ -1,0 +1,34 @@
+name: Scientific review
+description: Discuss a scientific assumption, limitation or interpretation of a result.
+title: "[Review] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove secrets, personal data and unpublished material.
+        For vulnerabilities, follow the [security policy](https://github.com/bahadoribehnoosh-debug/MolTrust-Bio/blob/main/SECURITY.md).
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim or assumption
+      description: "Quote the relevant statement or link to the exact file and section."
+    validations:
+      required: true
+  - type: textarea
+    id: concern
+    attributes:
+      label: Reason for review
+      description: "Explain which conclusion may be affected and why. Separate observations from interpretation."
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Supporting evidence
+      description: "Link a public reference, DOI or archived observation where available."
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested clarification
+      description: "How could the wording or presentation better reflect the evidence?"
