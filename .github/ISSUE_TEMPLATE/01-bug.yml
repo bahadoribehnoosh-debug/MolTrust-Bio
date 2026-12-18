@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a crash, error or unexpected software behaviour.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove secrets, personal data and unpublished material.
+        For vulnerabilities, follow the [security policy](https://github.com/bahadoribehnoosh-debug/MolTrust-Bio/blob/main/SECURITY.md).
+  - type: input
+    id: location
+    attributes:
+      label: Affected file and revision
+      description: "Give the notebook cell, script or path and the commit or version, if known."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: "List the shortest sequence that shows the problem using public or synthetic inputs."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: "What did you expect to happen?"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behaviour
+      description: "What happened instead? Include only a short, redacted error excerpt."
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: "If known, include the platform, Python version and relevant package versions."
