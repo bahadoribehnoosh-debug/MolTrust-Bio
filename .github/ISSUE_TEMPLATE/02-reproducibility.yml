@@ -1,0 +1,35 @@
+name: Reproducibility and evidence
+description: Report a discrepancy in an archived result, verification check or repeat run.
+title: "[Evidence] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove secrets, personal data and unpublished material.
+        For vulnerabilities, follow the [security policy](https://github.com/bahadoribehnoosh-debug/MolTrust-Bio/blob/main/SECURITY.md).
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference result
+      description: "Link the recorded result, manifest or report section. Include a run ID or revision if available."
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: What did you check?
+      description: "Describe the comparison. Distinguish inspecting the archive, running the offline verifier and reviewing an independent run."
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: Expected and observed results
+      description: "Give both values with units where applicable, or quote the relevant redacted verification message."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Known differences
+      description: "Mention relevant version, platform, input or configuration differences and any uncertainty."
