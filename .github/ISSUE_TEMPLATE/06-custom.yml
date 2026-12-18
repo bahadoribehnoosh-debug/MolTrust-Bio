@@ -1,0 +1,21 @@
+name: Custom issue
+description: Ask a question or raise a topic that does not fit the other forms.
+title: "[Other] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove secrets, personal data and unpublished material.
+        For vulnerabilities, follow the [security policy](https://github.com/bahadoribehnoosh-debug/MolTrust-Bio/blob/main/SECURITY.md).
+  - type: textarea
+    id: summary
+    attributes:
+      label: Question or topic
+      description: "Describe the topic and what you would like help with. For a private contact request, ask only for the contact route."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: "Add relevant public links or background if useful. Leave blank for private contact requests."
