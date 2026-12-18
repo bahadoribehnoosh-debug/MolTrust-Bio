@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest an improvement and explain how to assess it.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove secrets, personal data and unpublished material.
+        For vulnerabilities, follow the [security policy](https://github.com/bahadoribehnoosh-debug/MolTrust-Bio/blob/main/SECURITY.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: "Who is affected and what is difficult today?"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: "Describe the behaviour you would like and any important constraints."
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: How to check the improvement
+      description: "Give an example of an observable outcome that would meet the need."
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Alternatives and limitations
+      description: "Mention alternatives or possible effects on existing evidence and compatibility."
