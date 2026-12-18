@@ -1,0 +1,29 @@
+name: Documentation correction
+description: Flag unclear guidance, a broken link or an attribution problem.
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove secrets, personal data and unpublished material.
+        For vulnerabilities, follow the [security policy](https://github.com/bahadoribehnoosh-debug/MolTrust-Bio/blob/main/SECURITY.md).
+  - type: input
+    id: location
+    attributes:
+      label: Document and section
+      description: "Link to the page, notebook section or citation."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What needs correcting?
+      description: "Quote the relevant text or describe where the guidance became unclear."
+    validations:
+      required: true
+  - type: textarea
+    id: replacement
+    attributes:
+      label: Suggested correction or source
+      description: "Include a replacement link, reference or wording if you have one."
