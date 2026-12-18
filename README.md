@@ -136,6 +136,11 @@ We also aim to adapt the underlying reliability framework to protein–protein a
 
 These research activities provide scientific context; they do not constitute validation data for MolTrust. The proposed extensions are not implemented in the current prototype.
 
+## Contributing
+
+See the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md).
+For suspected vulnerabilities, follow the [security policy](SECURITY.md) before sharing details.
+
 ## Author and attribution
 
 **Behnoosh Bahadori Jahromi, PhD**
