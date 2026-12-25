@@ -5,7 +5,7 @@ permissions:
 
 jobs:
   offline:
-    if: github.repository == 'houman96/MolTrust-Bio'
+    if: github.repository == 'houman96/MolTrust-Bio' || github.repository == 'bahadoribehnoosh-debug/MolTrust-Bio'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:

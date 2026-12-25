@@ -45,7 +45,7 @@ Both profiles validate both notebooks, compile their Python cells without runnin
 
 ### Continuous integration
 
-The [GitHub Actions workflow](../.github/workflows/reproducibility.yml) runs the offline profile on pushes and pull requests in `houman96/MolTrust-Bio` when Actions is enabled. It uses read-only repository permissions, commit-pinned actions and the hashed wheel list. Look for the `verification` artifact on the run page. It contains the JSON report and is retained for 14 days. The local commands above also work independently of Actions.
+The [GitHub Actions workflow](../.github/workflows/reproducibility.yml) runs the offline profile on pushes and pull requests in `bahadoribehnoosh-debug/MolTrust-Bio` and `houman96/MolTrust-Bio` when Actions is enabled. It uses read-only repository permissions, commit-pinned actions and the hashed wheel list. Look for the `verification` artifact on the run page. It contains the JSON report and is retained for 14 days. The local commands above also work independently of Actions.
 
 ## 3. Verify a new checkpoint
 
