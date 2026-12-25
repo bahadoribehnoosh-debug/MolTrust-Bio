@@ -116,15 +116,7 @@ class QualityTests(unittest.TestCase):
             gates.prefilter(pd.DataFrame([{"smiles": "CCO", "mw": float("nan")}]))
 
 
-class NotebookTests(unittest.TestCase):
-    def test_embedded_modules_and_syntax(self):
-        for name in ("chemical_quality.py", "gates_extra.py", "early_feedback.py", "triage.py"):
-            code, = [c for c in CELLS if c.startswith("%%writefile /kaggle/working/" + name + "\n")]
-            self.assertEqual(code.split("\n", 1)[1], (SRC / name).read_text())
-        for code in CELLS:
-            compile(code.split("\n", 1)[1] if code.startswith("%%writefile") else code,
-                    str(BOOK), "exec")
-
+class NotebookFixture(unittest.TestCase):
     def setUp(self):
         stack = contextlib.ExitStack()
         self.addCleanup(stack.close)
@@ -145,6 +137,16 @@ class NotebookTests(unittest.TestCase):
                      {"n_requested": 1, "generated": [{"smiles": smiles}]})
         P.seal("generation_manifest.json", [self.root / "llamole_outputs.json"])
         self.execute('with F.stage("rdkit")')
+
+
+class NotebookTests(NotebookFixture):
+    def test_embedded_modules_and_syntax(self):
+        for name in ("chemical_quality.py", "gates_extra.py", "early_feedback.py", "triage.py"):
+            code, = [c for c in CELLS if c.startswith("%%writefile /kaggle/working/" + name + "\n")]
+            self.assertEqual(code.split("\n", 1)[1], (SRC / name).read_text())
+        for code in CELLS:
+            compile(code.split("\n", 1)[1] if code.startswith("%%writefile") else code,
+                    str(BOOK), "exec")
 
     def test_rejection(self):
         with self.assertRaisesRegex(RuntimeError, "too_small"):
@@ -210,7 +212,7 @@ class NotebookTests(unittest.TestCase):
         class Model:
             def predict(self, smiles):
                 return pd.DataFrame({"smiles": smiles, "hERG": [0.1]})
-        with patch.dict(sys.modules, admet_ai=type("Stub", (), {"ADMETModel": Model})), \
+        with patch.dict(sys.modules, admet_ai=type("Stub", (), {"ADMETModel": Model, "__version__": "2.0.1"})), \
                 patch("subprocess.check_output", return_value="test"):
             self.execute('with F.stage("admet")')
         F.verify_completed()

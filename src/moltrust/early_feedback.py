@@ -23,7 +23,7 @@ def stage(name, generated_smiles=None):
     P.write_json(dst, event)
     try:
         yield event
-        if event['status'] not in ('passed', 'diagnostic_clear', 'flagged', 'flagged_incomplete', 'not_assessed'):
+        if event['status'] not in ('passed', 'diagnostic_clear', 'flagged', 'flagged_incomplete', 'incomplete', 'not_assessed'):
             raise RuntimeError('Stage did not report an explicit completed status')
     except Exception as exc:
         if event['status'] not in ('rejected', 'not_assessed', 'preparation_failed'):
@@ -45,30 +45,28 @@ def stage(name, generated_smiles=None):
         print(f"{name}: {event['status']}; recorded in {dst}")
 
 
-def assess_endpoints(row, criteria):
-    """Preserve measured model outputs and configured thresholds separately."""
-    results = []
-    for c in criteria:
-        v = row.get(c.column)
-        value = float(v) if P.finite(v) else None
-        if value is None:
-            status = 'not_assessed'
-        else:
-            bad = value > c.threshold if c.worse_is == 'high' else value < c.threshold
-            status = 'flagged' if bad else 'pass'
-        results.append(dict(endpoint=c.column, label=c.label,
-                            predicted_value=value, configured_threshold=c.threshold,
-                            worse_is=c.worse_is, status=status))
-    return results
+def verify_admet(manifest):
+    """Check report identity, completeness and agreement with recorded feedback."""
+    import admet_interpretation as A
 
-
-def admet_status(endpoints):
-    if not endpoints:
-        raise ValueError('No ADMET criteria configured')
-    missing = any(x['status'] == 'not_assessed' for x in endpoints)
-    flagged = any(x['status'] == 'flagged' for x in endpoints)
-    return ('flagged_incomplete' if missing and flagged else 'flagged' if flagged
-            else 'not_assessed' if missing else 'diagnostic_clear')
+    required = {"results/" + name for name in (
+        "admet_ai.csv", "admet_extended.csv", "admet_endpoints.csv",
+        "admet_interpretation.json", "feedback_admet.json")}
+    if not required.issubset(manifest["files"]):
+        raise RuntimeError("Missing WP2 evidence")
+    report = json.loads((P.work() / "results/admet_interpretation.json").read_text())
+    event = read_event("admet")
+    if (report["parent_smiles"] != manifest["parent_smiles"]
+            or report["parent_smiles"] != P.verify("triage_manifest.json")["parent_smiles"]
+            or report["run_id"] != P.session().name or report["round_dir"] != P.work().name
+            or report["policy"] != A.POLICY or report["source_schema"] != A.SCHEMA
+            or report["model_version"] != A.MODEL_VERSION
+            or report["hard_gate"] is not False or event["hard_gate"] is not False
+            or any(report[k] != event[k] for k in ("status", "summary", "policy", "model_version"))
+            or report["summary"]["valid_predictions"] < 1
+            or [e["endpoint"] for e in report["endpoints"]] != list(A.ENDPOINTS)):
+        raise RuntimeError("WP2 identity, policy or summary mismatch")
+    return report
 
 
 def verify_completed():
@@ -76,10 +74,11 @@ def verify_completed():
         raise RuntimeError('Early stage failed; downstream results not valid')
     m = P.verify('early_feedback_manifest.json')
     verify_quality()
+    verify_admet(m)
     generated = P.one_generated()['smiles']
     for stage_name in ('rdkit', 'prefilter', 'admet'):
         e = read_event(stage_name)
-        allowed = {"rdkit": {"passed"}, "prefilter": {"diagnostic_clear", "flagged"}, "admet": {"diagnostic_clear", "flagged", "flagged_incomplete", "not_assessed"}}
+        allowed = {"rdkit": {"passed"}, "prefilter": {"diagnostic_clear", "flagged"}, "admet": {"diagnostic_clear", "flagged", "flagged_incomplete", "incomplete"}}
         if e.get("status") not in allowed[stage_name]:
             raise RuntimeError(f"Early feedback stage {stage_name} not completed")
         if e['generated_smiles'] != generated or e.get('parent_smiles') != m['parent_smiles']:
