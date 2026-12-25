@@ -8,6 +8,18 @@
 
 MolTrust integrates AI-driven small-molecule generation with chemical screening, ADMET prediction, protein–ligand docking and structural diagnostics. Its distinguishing design feature is an evidence-tracking workflow that records diagnostic feedback, checks selected computational prerequisites and preserves the evidence behind its outputs. The aim is to distinguish successful computation from scientifically credible predictions, rather than rank molecules by docking score alone.
 
+## WP1 chemical quality audit
+
+The [WP1 guide](docs/chemical-quality.md) explains how to inspect formal charge, stereochemistry, tautomer uncertainty, individual PAINS/BRENK/NIH matches and the triage SDF identity. New runs separate diagnostic findings from the decision to retain a molecule. The archived pilot predates WP1 and remains unchanged.
+
+## WP2 pharmacological interpretation
+
+The [WP2 guide](docs/admet-interpretation.md) explains how to review 41 predictions and 11 calculated properties. New reports distinguish toxicology and pharmacokinetic review signals, substrate and descriptor context, missing data and invalid predictions. To reinterpret the saved pilot without running a model, use `python tools/review_admet.py` with pandas and RDKit installed.
+
+## WP3 reproducibility checks
+
+Run `python tools/verify_evidence.py --json` to check the original nine manifests and the complete 55-file archive. The [WP3 guide](docs/reproducibility.md) covers the pinned offline and CPU environments, notebook and source checks, regression tests, CI reports and verification of new checkpoints. New runs include `reproducibility.json` in the final checkpoint.
+
 ## Workflow
 
 ```mermaid
@@ -106,7 +118,7 @@ Reference redocking RMSD: **0.444 Å** (45 matched heavy atoms; fixed-frame, not
 
 ## Run or inspect
 
-**Recommended notebook for reviewers:** The [styled notebook](notebooks/MolTrust_Pipeline_Fixed7_Styled.ipynb) is the primary notebook for review and execution. It contains updated scientific documentation and the same 30 computational code cells as the [original Fixed7 corrected notebook](notebooks/hiv_pipeline_fixed7_corrected.ipynb), which is retained as a historical source reference.
+**Recommended notebook for reviewers:** The [styled notebook](notebooks/MolTrust_Pipeline_Fixed7_Styled.ipynb) is the primary notebook for review and execution. Its 33 code cells include WP1, WP2 and WP3. The [original Fixed7 corrected notebook](notebooks/hiv_pipeline_fixed7_corrected.ipynb) retains the 30 historical code cells used for the pilot.
 
 Both notebooks are output-free. The archived computational outputs from the successful pilot run are available in the evidence directory.
 
@@ -122,7 +134,7 @@ The verifier checks internal file consistency, not scientific accuracy or indepe
 
 ## Scope and limitations
 
-**Chemical validity versus chemical plausibility.** The generated candidate passed RDKit sanitisation but contains a protonated nitro representation, `[N+](=O)O`, with net formal charge +1. The structural prefilter flagged an N–O bond, but explicit charge and protonation plausibility checks are not yet implemented. ADMET predictions refer to the recorded input and docking to the prepared ligand.
+**Chemical validity versus chemical plausibility.** The generated candidate passed RDKit sanitisation but contains a protonated nitro representation, `[N+](=O)O`, with net formal charge +1. The original prefilter pooled an N–O bond alert from BRENK with PAINS. WP1 distinguishes the catalogues and flags the protonated nitro representation for review. The dominant protonation state remains unassessed. ADMET predictions refer to the recorded input and docking to the prepared ligand.
 
 This pilot does not establish binding affinity, inhibition, efficacy, safety or drug resistance. Geometric proximity is not proof of a hydrogen bond, and variant docking scores are uncalibrated. Receptor and ligand protonation have not been systematically harmonised or assessed. Generator provenance is not independently established; reproducibility across independent runs and generalisation to other targets remain to be evaluated.
 

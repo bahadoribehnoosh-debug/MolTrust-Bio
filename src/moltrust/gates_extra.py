@@ -63,58 +63,34 @@ def all_criteria(df: pd.DataFrame, verbose: bool = True) -> list:
  
  
 # ----------------------------------------------------------------------
-# 2  substructure filter
-# ----------------------------------------------------------------------
-# At n=1 this is theatre. At n=100 the generator will produce Michael
-# acceptors, quinones and nitro aromatics, and without this they reach
-# docking and score well, because Vina does not know what a liability is.
- 
-CATALOGS = ("PAINS_A", "PAINS_B", "PAINS_C", "BRENK")
- 
- 
+# 2  catalogue-specific structural alerts
+if __package__:
+    from . import chemical_quality as quality
+else:
+    import chemical_quality as quality
+
+
 def pains(smiles: list[str], verbose: bool = True) -> pd.DataFrame:
-    """One row per molecule: which catalogues matched, and the first reason."""
-    from rdkit import Chem, RDLogger
-    from rdkit.Chem import FilterCatalog
-    RDLogger.DisableLog("rdApp.*")
- 
-    cats = {}
-    for name in CATALOGS:
-        enum = getattr(FilterCatalog.FilterCatalogParams.FilterCatalogs, name,
-                       None)
-        if enum is None:
-            continue
-        p = FilterCatalog.FilterCatalogParams()
-        p.AddCatalog(enum)
-        cats[name] = FilterCatalog.FilterCatalog(p)
- 
+    """Report only PAINS matches. Use chemical_quality.alerts for all panels."""
     rows = []
     for smi in smiles:
-        mol = Chem.MolFromSmiles(smi)
-        if mol is None:
-            rows.append(dict(smiles=smi, parsed=False, flagged=True,
+        try:
+            mol = quality.parse(smi)
+        except ValueError:
+            rows.append(dict(smiles=smi, parsed=False, flagged=None,
                              catalogs="", reason="unparseable"))
             continue
-        hits, reason = [], ""
-        for name, cat in cats.items():
-            m = cat.GetFirstMatch(mol)
-            if m is not None:
-                hits.append(name)
-                reason = reason or m.GetDescription()
-        rows.append(dict(smiles=smi, parsed=True, flagged=bool(hits),
-                         catalogs=",".join(hits), reason=reason))
- 
+        hits = quality.alerts(mol)
+        names = [name for name in quality.PAINS if hits[name]]
+        rows.append(dict(smiles=smi, parsed=True, flagged=bool(names),
+                         catalogs=",".join(names),
+                         reason=" | ".join(rule for name in names for rule in hits[name])))
     df = pd.DataFrame(rows)
     if verbose:
-        n = int(df["flagged"].sum())
-        print(f"substructure filter: {n}/{len(df)} flagged "
-              f"({', '.join(cats) or 'no catalogue loaded'})")
-        for _, r in df[df["flagged"]].iterrows():
-            print(f"   {r['smiles'][:52]:<52} {r['catalogs']}  {r['reason']}")
+        print(df.to_string(index=False))
     return df
- 
- 
-# ----------------------------------------------------------------------
+
+
 # 3  pharmacophore ranking - a cheap stand-in for the dyad gate
 # ----------------------------------------------------------------------
 # The dyad gate below needs a docked pose, so it cannot save docking time.
@@ -175,70 +151,63 @@ def pharmacophore(smiles: list[str], verbose: bool = True) -> pd.DataFrame:
  
  
 # ----------------------------------------------------------------------
-# 4  early structural reject, before docking
-# ----------------------------------------------------------------------
-# Order matters: Lipinski and PAINS cost microseconds, docking costs about
-# two minutes. At n=100 every molecule that reaches Vina and should not
-# have cost three hours of the budget.
- 
+# 4  structural diagnostics and optional exclusion
 def prefilter(triage_df: pd.DataFrame,
               mw_max: float = 500.0,
               logp_max: float = 5.0,
               drop: bool = False,
-              verbose: bool = True) -> pd.DataFrame:
-    """Apply Lipinski and the substructure filter to the triage table."""
+              verbose: bool = True,
+              sdf: Path | None = None) -> pd.DataFrame:
+    """Screen successful triage rows. Only the legacy policy can exclude rows."""
+    import json
+    import math
+
     df = triage_df.copy()
-    df = df[df["stage"] == "ok"].copy() if "stage" in df.columns else df
- 
-    smi_col = "parent_smiles" if "parent_smiles" in df.columns else "smiles"
-    smis = df[smi_col].tolist()
- 
-    p = pains(smis, verbose=False).set_index("smiles")
-    ph = pharmacophore(smis, verbose=False).set_index("smiles")
- 
-    df["pains"] = [bool(p.loc[s, "flagged"]) for s in smis]
-    df["pains_reason"] = [str(p.loc[s, "reason"]) for s in smis]
-    df["dock_priority"] = [int(ph.loc[s, "dock_priority"]) for s in smis]
-    df["neutral_donor"] = [bool(ph.loc[s, "neutral_donor"]) for s in smis]
- 
-    reasons = []
-    for _, r in df.iterrows():
-        why = []
-        if "mw" in df.columns and r["mw"] > mw_max:
-            why.append(f"MW {r['mw']:.0f} > {mw_max:.0f}")
-        if "logp" in df.columns and r["logp"] > logp_max:
-            why.append(f"logP {r['logp']:.2f} > {logp_max:.1f}")
-        if r["pains"]:
-            why.append(f"substructure: {r['pains_reason'][:40]}")
-        reasons.append("; ".join(why))
-    df["prefilter_reason"] = reasons
-    df["prefilter"] = ["reject" if x else "pass" for x in reasons]
- 
+    if "stage" in df:
+        df = df[df["stage"] == "ok"].copy()
+    if sdf is not None and len(df) != 1:
+        raise ValueError("One triage SDF requires exactly one successful row")
+    if df.empty:
+        return df
+    smis = df.get("parent_smiles", df["smiles"]).tolist()
+    # Restore input order even for repeated parents and sorted priorities.
+    ph = pharmacophore(smis, verbose=False).sort_index()
+    df["dock_priority"] = ph["dock_priority"].tolist()
+    df["neutral_donor"] = ph["neutral_donor"].tolist()
+    records = []
+    for _, row in df.iterrows():
+        report = quality.assess(row["smiles"], row.get("parent_smiles"), sdf)
+        hits = report["alerts"]
+        pain_hits = [f"{name}: {rule}" for name in quality.PAINS for rule in hits[name]]
+        reasons = []
+        for field, threshold in (("mw", mw_max), ("logp", logp_max)):
+            if field not in row:
+                continue
+            if not math.isfinite(float(row[field])):
+                raise ValueError(f"Nonfinite {field}")
+            if row[field] > threshold:
+                reasons.append(f"{field} {row[field]:g} > {threshold:g}")
+        # Keep new WP1 warnings diagnostic even in legacy opt-in drop mode.
+        exclusion = bool(drop and (reasons or pain_hits or hits["BRENK"]))
+        reasons.extend(report["warnings"])
+        records.append({
+            "pains": bool(pain_hits), "pains_reason": " | ".join(pain_hits),
+            "brenk": bool(hits["BRENK"]), "brenk_reason": " | ".join(hits["BRENK"]),
+            "nih": bool(hits["NIH"]), "nih_reason": " | ".join(hits["NIH"]),
+            "formal_charge": report["parent"]["formal_charge"],
+            "prefilter_reason": "; ".join(reasons),
+            "prefilter": "flagged" if reasons else "diagnostic_clear",
+            "decision": "excluded" if exclusion else "retained",
+            "quality_json": json.dumps(report, allow_nan=False),
+        })
+    for name in records[0]:
+        df[name] = [record[name] for record in records]
     df = df.sort_values(["prefilter", "dock_priority"])
- 
     if verbose:
-        n_rej = int((df["prefilter"] == "reject").sum())
-        print("=" * 66)
-        print(f"PREFILTER  {len(df) - n_rej}/{len(df)} would reach docking")
-        print(f"           Lipinski MW<={mw_max:.0f} logP<={logp_max:.1f}, "
-              f"plus the substructure filter")
-        print("=" * 66)
-        for _, r in df.iterrows():
-            mark = "REJECT" if r["prefilter"] == "reject" else \
-                   ["1st", "2nd", "3rd"][r["dock_priority"]]
-            print(f"  {mark:<7} {r[smi_col][:46]:<46} "
-                  f"{r.get('mw', float('nan')):>6.1f} "
-                  f"{r.get('logp', float('nan')):>5.2f}")
-            if r["prefilter_reason"]:
-                print(f"          -> {r['prefilter_reason']}")
-        print()
-        print(f"  docking saved: {n_rej} x ~2 min = ~{n_rej * 2} min")
-        print("  Order within 'pass' is the pharmacophore ranking, not a gate.")
- 
-    return df[df["prefilter"] == "pass"] if drop else df
- 
- 
-# ----------------------------------------------------------------------
+        print(df[["prefilter", "decision", "prefilter_reason"]].to_string(index=False))
+    return df[df["decision"] == "retained"] if drop else df
+
+
 # 3  the catalytic dyad gate
 # ----------------------------------------------------------------------
 # Reads the contact table interactions.analyse() already produces. A pass
