@@ -16,6 +16,10 @@ The [WP1 guide](docs/chemical-quality.md) explains how to inspect formal charge,
 
 The [WP2 guide](docs/admet-interpretation.md) explains how to review 41 predictions and 11 calculated properties. New reports distinguish toxicology and pharmacokinetic review signals, substrate and descriptor context, missing data and invalid predictions. To reinterpret the saved pilot without running a model, use `python tools/review_admet.py` with pandas and RDKit installed.
 
+## WP3 reproducibility checks
+
+Run `python tools/verify_evidence.py --json` to check the original nine manifests and the complete 55-file archive. The [WP3 guide](docs/reproducibility.md) covers the pinned offline and CPU environments, notebook and source checks, regression tests, CI reports and verification of new checkpoints. New runs include `reproducibility.json` in the final checkpoint.
+
 ## Workflow
 
 ```mermaid
@@ -114,7 +118,7 @@ Reference redocking RMSD: **0.444 Å** (45 matched heavy atoms; fixed-frame, not
 
 ## Run or inspect
 
-**Recommended notebook for reviewers:** The [styled notebook](notebooks/MolTrust_Pipeline_Fixed7_Styled.ipynb) is the primary notebook for review and execution. Its 32 code cells include WP1 and WP2. The [original Fixed7 corrected notebook](notebooks/hiv_pipeline_fixed7_corrected.ipynb) retains the 30 historical code cells used for the pilot.
+**Recommended notebook for reviewers:** The [styled notebook](notebooks/MolTrust_Pipeline_Fixed7_Styled.ipynb) is the primary notebook for review and execution. Its 33 code cells include WP1, WP2 and WP3. The [original Fixed7 corrected notebook](notebooks/hiv_pipeline_fixed7_corrected.ipynb) retains the 30 historical code cells used for the pilot.
 
 Both notebooks are output-free. The archived computational outputs from the successful pilot run are available in the evidence directory.
 
