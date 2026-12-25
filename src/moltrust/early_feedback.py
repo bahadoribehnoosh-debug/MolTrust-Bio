@@ -75,6 +75,7 @@ def verify_completed():
     if (P.work() / 'FAILED.json').exists():
         raise RuntimeError('Early stage failed; downstream results not valid')
     m = P.verify('early_feedback_manifest.json')
+    verify_quality()
     generated = P.one_generated()['smiles']
     for stage_name in ('rdkit', 'prefilter', 'admet'):
         e = read_event(stage_name)
@@ -84,3 +85,22 @@ def verify_completed():
         if e['generated_smiles'] != generated or e.get('parent_smiles') != m['parent_smiles']:
             raise RuntimeError('Early feedback molecule mismatch')
     return m
+
+
+def verify_quality():
+    """Require the sealed WP1 report and its triage inputs for new runs."""
+    m = P.verify("prefilter_complete.json")
+    required = {"results/chemical_quality.json", "triage/lig000.sdf",
+                "triage/lig000.pdbqt", "results/feedback_prefilter.json"}
+    if not required.issubset(m["files"]):
+        raise RuntimeError("Missing WP1 evidence")
+    report = json.loads((P.work() / "results/chemical_quality.json").read_text())
+    event = read_event("prefilter")
+    if (report["generated_smiles"] != P.one_generated()["smiles"]
+            or report["parent_smiles"] != P.verify("triage_manifest.json")["parent_smiles"]
+            or report["run_id"] != P.session().name or report["round_dir"] != P.work().name
+            or report["triage_sdf"]["status"] not in {"match", "stereo_added_in_preparation"}
+            or report["decision"] != "retained" or event["decision"] != report["decision"]
+            or report["prefilter"] != event["status"]):
+        raise RuntimeError("WP1 identity or decision mismatch")
+    return report

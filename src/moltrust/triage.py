@@ -19,7 +19,10 @@ from pathlib import Path
 import pandas as pd
 from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, Descriptors
-from rdkit.Chem.MolStandardize import rdMolStandardize
+if __package__:
+    from .chemical_quality import standard_parent
+else:
+    from chemical_quality import standard_parent
 
 RDLogger.DisableLog("rdApp.*")
 
@@ -68,8 +71,7 @@ def triage_one(smiles: str, idx: int = 0, do_pdbqt: bool = True) -> Report:
 
     frags = Chem.GetMolFrags(mol, asMols=True, sanitizeFrags=False)
     r.n_frags = len(frags)
-    parent = rdMolStandardize.LargestFragmentChooser().choose(mol)
-    parent = rdMolStandardize.Uncharger().uncharge(parent)
+    parent = standard_parent(mol)
     r.parent_smiles = Chem.MolToSmiles(parent)
     if r.n_frags > 1:
         print(f"[salt] {smiles}\n    -> {r.parent_smiles}")
